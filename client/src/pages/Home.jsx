@@ -24,6 +24,10 @@ export default function Home() {
           foundation in Software Engineering that I can carry forward with me on all
           my future endevers. 
         </p>
+        <p style={styles.missionDescriptionBody}>
+  Continuous Integration and Continuous Deployment (CI/CD) enabled via GitHub and Render.
+</p>
+
       </div>
 
       {/* Button component triggering navigation redirect click route */}
