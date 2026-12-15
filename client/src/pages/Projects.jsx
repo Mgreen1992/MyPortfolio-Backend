@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import auth from '../auth/auth-helper';
+import API_URL from '../config';
+
 
 export default function Projects() {
   const jwt = auth.isAuthenticated();
@@ -45,7 +47,7 @@ export default function Projects() {
 
   const fetchProjects = async () => {
     try {
-      const res = await fetch('http://localhost:3000/api/projects');
+      const res = await fetch(`${API_URL}/api/projects`);
       const data = await res.json();
       if (Array.isArray(data)) setDbProjects(data);
     } catch (err) {
@@ -64,8 +66,8 @@ export default function Projects() {
   const handleSaveProject = async (e) => {
     e.preventDefault();
     const url = editingId
-      ? `http://localhost:3000/api/projects/${editingId}`
-      : 'http://localhost:3000/api/projects';
+      ? `${API_URL}/api/projects/${editingId}`
+      : `${API_URL}/api/projects`;
     const method = editingId ? 'PUT' : 'POST';
 
     try {
@@ -98,7 +100,8 @@ export default function Projects() {
     }
   };
 
-  const handleEditClick = (proj) => {
+
+    const handleEditClick = (proj) => {
     setEditingId(proj._id);
     setFormData({
       title: proj.title,
@@ -113,7 +116,7 @@ export default function Projects() {
   const handleDeleteClick = async (id) => {
     if (!window.confirm('Delete this project from MongoDB?')) return;
     try {
-      const res = await fetch(`http://localhost:3000/api/projects/${id}`, {
+      const res = await fetch(`${API_URL}/api/projects/${id}`, {
         method: 'DELETE',
         headers: { Authorization: 'Bearer ' + jwt.token }
       });
@@ -132,7 +135,7 @@ export default function Projects() {
         {centennialCollegeProjectsList.map((projectCard) => (
           <div key={projectCard.id} style={styles.card}>
             <div style={styles.imgFrame}>
-              <img src={projectCard.imagePath} alt={projectCard.projectTitle} style={styles.img} />
+              <img src={projectCard.imagePath} alt={projectCard.projectTitle} loading="lazy" style={styles.img} />
             </div>
             <div style={styles.cardBody}>
               <h2 style={styles.cardTitle}>{projectCard.projectTitle}</h2>
@@ -200,6 +203,7 @@ export default function Projects() {
     </div>
   );
 }
+
 
 const styles = {
   container: { maxWidth: '1100px', margin: '2rem auto', fontFamily: 'system-ui, sans-serif', color: '#2B1A2F', padding: '0 1rem' },

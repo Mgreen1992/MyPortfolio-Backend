@@ -10,6 +10,7 @@ export default function About() {
         <img 
           src="/headshot.png" 
           alt="Michelle Green Professional Headshot" 
+          loading="lazy"
           style={styles.floatingProfileImageAvatar} 
         />
 

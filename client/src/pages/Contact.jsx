@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import auth from '../auth/auth-helper';
+import API_URL from '../config';
+
 
 export default function Contact() {
   const pageViewNavigator = useNavigate();
@@ -21,7 +23,8 @@ export default function Contact() {
   const fetchContacts = async () => {
     if (!isAdmin) return;
     try {
-      const res = await fetch('http://localhost:3000/api/contacts', {
+      const res = await fetch(`${API_URL}/api/contacts`, {
+
         headers: { Authorization: 'Bearer ' + jwt.token }
       });
       const data = await res.json();
@@ -43,7 +46,8 @@ export default function Contact() {
   const handleContactSubmitEvent = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:3000/api/contacts', {
+      const response = await fetch(`${API_URL}/api/contacts`, {
+
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -76,7 +80,8 @@ export default function Contact() {
   const handleDeleteContact = async (id) => {
     if (!window.confirm('Are you sure you want to delete this contact?')) return;
     try {
-      const res = await fetch(`http://localhost:3000/api/contacts/${id}`, {
+      const res = await fetch(`${API_URL}/api/contacts/${id}`, {
+
         method: 'DELETE',
         headers: { Authorization: 'Bearer ' + jwt.token }
       });

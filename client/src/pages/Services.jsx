@@ -36,6 +36,7 @@ export default function Services() {
                 src={skillServiceCard.mediaAssetUrl} 
                 alt={skillServiceCard.offeringTitleName} 
                 style={styles.renderCapabilityMediaAsset} 
+                loading ="lazy"
               />
             </div>
             

@@ -1,3 +1,5 @@
+import API_URL from "../config"; // Note: change to "./config" if auth-helper.js is directly inside src/ instead of a subfolder like src/auth/
+
 const auth = {
   isAuthenticated() {
     if (typeof window === "undefined") return false;
@@ -18,7 +20,7 @@ const auth = {
     }
     cb();
     // Optional: call backend signout endpoint
-    fetch("http://localhost:3000/auth/signout", { method: "GET" }).catch((err) =>
+    fetch(`${API_URL}/auth/signout`, { method: "GET" }).catch((err) =>
       console.log(err)
     );
   },

@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import auth from '../auth/auth-helper';
+import API_URL from '../config';
+
 
 export default function Education() {
   const jwt = auth.isAuthenticated();
@@ -53,7 +55,7 @@ export default function Education() {
 
   const fetchQualifications = async () => {
     try {
-      const res = await fetch('http://localhost:3000/api/qualifications');
+      const res = await fetch(`${API_URL}/api/qualifications`);
       const data = await res.json();
       if (Array.isArray(data)) setDbQualifications(data);
     } catch (err) {
@@ -72,8 +74,8 @@ export default function Education() {
   const handleSaveQualification = async (e) => {
     e.preventDefault();
     const url = editingId
-      ? `http://localhost:3000/api/qualifications/${editingId}`
-      : 'http://localhost:3000/api/qualifications';
+      ? `${API_URL}/api/qualifications/${editingId}`
+      : `${API_URL}/api/qualifications`;
     const method = editingId ? 'PUT' : 'POST';
 
     try {
@@ -96,7 +98,8 @@ export default function Education() {
           completion: '',
           description: ''
         });
-        fetchQualifications();
+
+                fetchQualifications();
       } else {
         const err = await res.json();
         alert(err.error || err.message || 'Error saving qualification');
@@ -113,7 +116,7 @@ export default function Education() {
       firstname: qual.firstname,
       lastname: qual.lastname,
       email: qual.email,
-      completion: qual.completion ? qual.completion.split('T') : '',
+      completion: qual.completion ? qual.completion.split('T')[0] : '',
       description: qual.description
     });
   };
@@ -121,7 +124,7 @@ export default function Education() {
   const handleDeleteClick = async (id) => {
     if (!window.confirm('Delete this qualification from MongoDB?')) return;
     try {
-      const res = await fetch(`http://localhost:3000/api/qualifications/${id}`, {
+      const res = await fetch(`${API_URL}/api/qualifications/${id}`, {
         method: 'DELETE',
         headers: { Authorization: 'Bearer ' + jwt.token }
       });
@@ -195,6 +198,7 @@ export default function Education() {
                 <span style={styles.dateTag}>{eduCardItem.durationTimeline}</span>
               </div>
               <h3 style={styles.college}>
+
                 {eduCardItem.collegeName} <span style={styles.city}>• {eduCardItem.locationCity}</span>
               </h3>
               <p style={styles.body}>{eduCardItem.courseHighlights}</p>
